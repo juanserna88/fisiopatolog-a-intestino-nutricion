@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fisiología Intestinal y Nutrición Clínica · UCM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-900:#0f3127;
+  --green-800:#1e4d3f;
+  --green-700:#2d5f4f;
+  --gold:#d4a84b;
+  --gold-soft:#e6c478;
+  --terracotta:#c97b5d;
+  --red-warn:#b04a3a;
+  --cream:#faf6ed;
+  --cream-2:#f3ecd9;
+  --ink:#1a2820;
+  --muted:#6b7a70;
+  --line:#d9cfb8;
+  --shadow:0 12px 40px -18px rgba(15,49,39,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.6;
+  font-weight:400;
+  overflow-x:hidden;
+}
+
+/* === LAYOUT === */
+.app{display:flex;flex-direction:column;min-height:100vh}
+
+/* === TOPBAR (antes sidebar) === */
+.topbar{
+  background:var(--green-900);
+  color:var(--cream);
+  position:sticky;top:0;z-index:100;
+  border-bottom:4px solid var(--gold);
+  box-shadow:0 4px 24px -8px rgba(15,49,39,.4);
+}
+.topbar-inner{
+  max-width:1400px;margin:0 auto;
+  padding:1rem 2rem;
+  display:flex;align-items:center;gap:2rem;
+}
+.brand{
+  display:flex;align-items:center;gap:1rem;
+  flex-shrink:0;
+  padding-right:1.5rem;
+  border-right:1px solid rgba(212,168,75,.25);
+}
+.brand-mark{
+  width:42px;height:42px;border-radius:10px;
+  background:var(--gold);color:var(--green-900);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;font-style:italic;
+  flex-shrink:0;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-tag{font-size:.55rem;letter-spacing:.22em;color:var(--gold);font-weight:700;text-transform:uppercase}
+.brand-title{font-family:'Fraunces',serif;font-size:.95rem;font-weight:600;color:var(--cream)}
+.brand-title em{font-style:italic;color:var(--gold-soft);font-weight:400}
+
+.nav-list{
+  list-style:none;
+  display:flex;align-items:center;gap:.15rem;
+  flex:1;overflow-x:auto;
+  scrollbar-width:thin;scrollbar-color:var(--gold) transparent;
+}
+.nav-list::-webkit-scrollbar{height:4px}
+.nav-list::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+.nav-list::-webkit-scrollbar-track{background:transparent}
+.nav-list a{
+  display:flex;align-items:center;gap:.5rem;
+  padding:.55rem .9rem;border-radius:8px;
+  color:rgba(250,246,237,.7);text-decoration:none;
+  font-size:.8rem;font-weight:500;
+  transition:all .2s ease;
+  white-space:nowrap;
+  border-bottom:2px solid transparent;
+}
+.nav-list a:hover{background:rgba(212,168,75,.08);color:var(--cream)}
+.nav-list a.active{
+  background:rgba(212,168,75,.14);
+  color:var(--gold-soft);
+  border-bottom-color:var(--gold);
+}
+.nav-num{
+  font-family:'Fraunces',serif;
+  font-style:italic;font-size:.88rem;font-weight:600;
+  color:var(--gold);
+}
+
+/* === MAIN === */
+.main{padding:0;max-width:100%;overflow:hidden}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,var(--green-900) 0%,var(--green-800) 100%);
+  color:var(--cream);
+  padding:5rem 4rem 4.5rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;right:-80px;top:-50px;
+  width:520px;height:520px;
+  background:radial-gradient(circle,rgba(212,168,75,.12) 0%,transparent 60%);
+}
+.hero-bar{position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--gold)}
+.hero-tag{font-size:.7rem;letter-spacing:.3em;color:var(--gold);font-weight:600;text-transform:uppercase;margin-bottom:1.2rem}
+.hero h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2.5rem,5vw,4.2rem);
+  font-weight:600;line-height:1.05;
+  margin-bottom:.5rem;letter-spacing:-.02em;
+}
+.hero h1 em{font-style:italic;color:var(--gold-soft);font-weight:400}
+.hero-subtitle{
+  font-size:1.05rem;color:rgba(250,246,237,.85);
+  margin-top:1.5rem;max-width:640px;line-height:1.6;
+}
+.hero-divider{width:60px;height:3px;background:var(--gold);margin:2rem 0}
+.hero-author{display:flex;flex-direction:column;gap:.2rem;margin-top:2rem;font-size:.85rem}
+.hero-author strong{color:var(--cream);font-weight:600;font-size:.95rem}
+.hero-author span{color:rgba(250,246,237,.6);font-style:italic}
+
+.intestine-decor{
+  position:absolute;right:3rem;top:50%;transform:translateY(-50%);
+  width:280px;height:280px;opacity:.18;
+  pointer-events:none;
+}
+
+/* SECTIONS */
+section.content{padding:4.5rem 4rem;border-bottom:1px solid var(--line)}
+section.content:nth-child(odd){background:var(--cream-2)}
+.section-tag{font-size:.65rem;letter-spacing:.3em;color:var(--terracotta);font-weight:700;text-transform:uppercase;margin-bottom:.8rem}
+.section-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(1.8rem,3vw,2.6rem);
+  font-weight:600;line-height:1.15;
+  color:var(--green-900);margin-bottom:.5rem;
+  letter-spacing:-.01em;
+}
+.section-title em{font-style:italic;color:var(--green-700);font-weight:500}
+.section-subtitle{color:var(--muted);font-size:1rem;margin-bottom:2.5rem;font-style:italic;max-width:680px}
+
+/* === AGENDA CARDS === */
+.agenda-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.25rem;margin-top:2rem}
+.agenda-card{
+  background:var(--cream);
+  border-radius:12px;padding:1.5rem 1.25rem;
+  border-top:4px solid var(--green-700);
+  position:relative;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+  cursor:pointer;
+  display:flex;flex-direction:column;gap:1rem;
+  min-height:200px;
+}
+.agenda-card:nth-child(1){border-top-color:var(--green-700)}
+.agenda-card:nth-child(2){border-top-color:var(--terracotta)}
+.agenda-card:nth-child(3){border-top-color:var(--gold)}
+.agenda-card:nth-child(4){border-top-color:var(--green-700)}
+.agenda-card:nth-child(5){border-top-color:var(--terracotta)}
+.agenda-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.agenda-num{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:600;font-style:italic;color:var(--terracotta)}
+.agenda-card:nth-child(3) .agenda-num{color:var(--gold)}
+.agenda-card:nth-child(1) .agenda-num,
+.agenda-card:nth-child(4) .agenda-num{color:var(--green-700)}
+.agenda-icon{font-size:2rem;line-height:1}
+.agenda-card h3{font-size:1rem;font-weight:700;color:var(--green-900);line-height:1.3}
+.agenda-card p{font-size:.82rem;color:var(--muted);font-style:italic}
+
+.callout{
+  margin-top:2rem;padding:1rem 1.5rem;
+  background:linear-gradient(90deg,var(--gold) 0%,var(--gold-soft) 100%);
+  color:var(--green-900);
+  border-radius:8px;
+  font-style:italic;font-weight:600;font-size:.95rem;
+  text-align:center;
+}
+
+/* === FÁBRICA (Parte 1) === */
+.factory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem}
+.factory-card{
+  background:var(--cream);border-radius:14px;padding:2rem 1.75rem;
+  border-left:5px solid var(--green-700);
+  position:relative;
+  display:flex;flex-direction:column;gap:1.2rem;
+  transition:all .3s;
+}
+.factory-card:nth-child(2){border-left-color:var(--terracotta)}
+.factory-card:nth-child(3){border-left-color:var(--gold)}
+.factory-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.factory-icon{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--green-900);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;color:var(--gold);
+}
+.factory-card:nth-child(2) .factory-icon{background:var(--terracotta);color:white}
+.factory-card:nth-child(3) .factory-icon{background:var(--gold);color:var(--green-900)}
+.factory-card h3{font-family:'Fraunces',serif;font-size:1.25rem;color:var(--green-900);font-weight:600}
+.factory-card .meas{font-size:.78rem;color:var(--terracotta);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:-.8rem}
+.factory-card:nth-child(3) .meas{color:var(--gold)}
+.factory-card ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+.factory-card ul li{
+  position:relative;padding-left:1.2rem;font-size:.88rem;color:var(--ink);
+}
+.factory-card ul li::before{
+  content:"";position:absolute;left:0;top:.55rem;
+  width:6px;height:6px;border-radius:50%;background:var(--green-700);
+}
+.factory-card:nth-child(2) ul li::before{background:var(--terracotta)}
+.factory-card:nth-child(3) ul li::before{background:var(--gold)}
+
+/* BARRERA: 3 capas interactivas */
+.barrier-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;margin-top:2rem;align-items:start}
+.barrier-layers{display:flex;flex-direction:column;gap:.85rem}
+.layer{
+  background:var(--cream);
+  border-radius:10px;padding:1.1rem 1.25rem;
+  display:flex;align-items:center;gap:1rem;
+  border-left:4px solid var(--green-700);
+  cursor:pointer;
+  transition:all .3s;
+}
+.layer:nth-child(2){border-left-color:var(--terracotta)}
+.layer:nth-child(3){border-left-color:var(--gold)}
+.layer:hover{background:white;transform:translateX(4px)}
+.layer-icon{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--green-900);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.layer:nth-child(2) .layer-icon{background:var(--terracotta);color:white}
+.layer:nth-child(3) .layer-icon{background:var(--gold);color:var(--green-900)}
+.layer h4{font-size:.95rem;font-weight:700;color:var(--green-900)}
+.layer p{font-size:.78rem;color:var(--muted);margin-top:.15rem}
+
+.fiber-box{
+  background:var(--green-900);color:var(--cream);
+  border-radius:14px;padding:2rem;
+  position:relative;overflow:hidden;
+}
+.fiber-box::before{
+  content:"";position:absolute;right:-40px;top:-40px;
+  width:160px;height:160px;border-radius:50%;
+  background:rgba(212,168,75,.08);
+}
+.fiber-tag{font-size:.6rem;letter-spacing:.25em;color:var(--gold);font-weight:700;text-transform:uppercase;margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}
+.fiber-box h3{font-family:'Fraunces',serif;font-style:italic;font-size:1.25rem;color:var(--cream);margin-bottom:1rem;font-weight:500}
+.fiber-box p.intro{color:rgba(250,246,237,.85);font-size:.88rem;margin-bottom:1.2rem}
+.fiber-list{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.fiber-list li{
+  padding-left:1.2rem;position:relative;font-size:.85rem;color:var(--gold-soft);
+}
+.fiber-list li::before{content:"→";position:absolute;left:0;color:var(--gold)}
+.fiber-tip{
+  margin-top:2rem;padding:.9rem 1.25rem;
+  background:var(--gold);color:var(--green-900);
+  border-radius:8px;font-style:italic;font-weight:600;font-size:.88rem;
+  text-align:center;
+}
+
+/* === DIARREA — Tabs duración === */
+.tabs{margin-top:2rem}
+.tab-buttons{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.tab-btn{
+  background:none;border:none;
+  padding:.9rem 1.5rem;font-family:inherit;font-size:.9rem;
+  font-weight:600;color:var(--muted);cursor:pointer;
+  border-bottom:3px solid transparent;
+  transition:all .25s;margin-bottom:-2px;
+}
+.tab-btn:hover{color:var(--green-800)}
+.tab-btn.active{color:var(--green-900);border-bottom-color:var(--terracotta)}
+.tab-btn .duration{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:.78rem;color:var(--terracotta);display:block;margin-top:.15rem}
+
+.tab-content{display:none;animation:fadeIn .4s}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.duration-card{
+  background:var(--cream);border-radius:14px;padding:2rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;
+  border-top:5px solid var(--green-700);
+}
+.duration-card.subaguda{border-top-color:var(--gold)}
+.duration-card.cronica{border-top-color:var(--terracotta)}
+.duration-card h4{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terracotta);margin-bottom:.6rem;font-weight:700}
+.duration-card p{font-size:.95rem;color:var(--ink);line-height:1.55}
+.duration-card .focus{
+  background:var(--green-900);color:var(--cream);
+  padding:1rem 1.25rem;border-radius:8px;
+  font-style:italic;font-size:.88rem;
+}
+.def-box{
+  background:white;border-left:5px solid var(--terracotta);
+  padding:1.5rem 1.75rem;border-radius:8px;margin-bottom:2rem;
+  display:flex;gap:1.2rem;align-items:flex-start;
+}
+.def-box .info-icon{
+  flex-shrink:0;width:40px;height:40px;border-radius:50%;
+  background:var(--green-900);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:1.4rem;
+}
+.def-box h4{color:var(--green-900);font-weight:700;margin-bottom:.4rem}
+.def-box p{font-size:.92rem;color:var(--ink)}
+
+/* MECANISMOS — 3 tarjetas con flip */
+.mech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
+.mech-card{
+  background:var(--cream);border-radius:14px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transition:transform .3s;
+}
+.mech-card:hover{transform:translateY(-5px)}
+.mech-header{
+  padding:1.25rem 1.5rem;color:white;font-weight:700;
+  display:flex;align-items:center;gap:.8rem;font-size:1.1rem;
+}
+.mech-card.inflam .mech-header{background:var(--red-warn)}
+.mech-card.osmot .mech-header{background:var(--green-800)}
+.mech-card.secret .mech-header{background:var(--terracotta)}
+.mech-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.mech-body{padding:1.5rem;display:flex;flex-direction:column;gap:1rem;flex:1}
+.mech-row h5{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--terracotta);font-weight:700;margin-bottom:.3rem}
+.mech-card.osmot .mech-row h5{color:var(--green-700)}
+.mech-row p{font-size:.86rem;color:var(--ink);font-style:italic}
+.mech-action{
+  margin-top:auto;padding:1rem;border-radius:8px;
+  background:rgba(176,74,58,.08);
+  border-left:3px solid var(--red-warn);
+  font-size:.85rem;font-weight:500;
+}
+.mech-card.osmot .mech-action{background:rgba(45,95,79,.08);border-left-color:var(--green-700)}
+.mech-card.secret .mech-action{background:rgba(201,123,93,.1);border-left-color:var(--terracotta)}
+.mech-action strong{display:block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.4rem;color:var(--red-warn)}
+.mech-card.osmot .mech-action strong{color:var(--green-700)}
+.mech-card.secret .mech-action strong{color:var(--terracotta)}
+
+/* LACTOSA */
+.lact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}
+.lact-steps{background:var(--cream);border-radius:14px;padding:2rem}
+.lact-steps h4{font-family:'Fraunces',serif;color:var(--green-900);font-size:1.15rem;margin-bottom:1.5rem;font-weight:600}
+.step{display:flex;gap:1rem;margin-bottom:1.25rem;align-items:flex-start}
+.step-num{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--green-900);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;flex-shrink:0;font-size:.9rem;
+}
+.step p{font-size:.9rem;line-height:1.5;padding-top:.4rem}
+.symptom-box{
+  margin-top:1rem;padding:1rem 1.25rem;
+  border-left:4px solid var(--terracotta);
+  background:rgba(201,123,93,.06);border-radius:6px;
+}
+.symptom-box h5{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--terracotta);font-weight:700;margin-bottom:.4rem}
+.symptom-box p{font-size:.85rem;font-style:italic;color:var(--ink)}
+
+.strategies{
+  background:var(--green-900);color:var(--cream);
+  border-radius:14px;padding:2rem;
+}
+.strategies > h4{font-size:.65rem;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;font-weight:700;margin-bottom:.5rem}
+.strategies > p.lead{font-family:'Fraunces',serif;font-style:italic;font-size:1.2rem;color:var(--cream);margin-bottom:1.5rem;font-weight:500}
+.strat{display:flex;gap:1rem;margin-bottom:1.2rem;align-items:flex-start}
+.strat-letter{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--gold);color:var(--green-900);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;flex-shrink:0;font-size:.95rem;
+}
+.strat-content h5{color:var(--gold-soft);font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.strat-content p{font-size:.82rem;color:rgba(250,246,237,.8)}
+
+/* DIARREA AGUDA — pilares */
+.pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
+.pillar{
+  background:var(--cream);border-radius:14px;padding:2rem 1.5rem;
+  border-top:5px solid var(--green-700);
+  display:flex;flex-direction:column;gap:1rem;
+}
+.pillar:nth-child(2){border-top-color:#5a8a4f}
+.pillar:nth-child(3){border-top-color:var(--gold)}
+.pillar-head{display:flex;align-items:center;gap:.85rem}
+.pillar-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--green-700);color:var(--cream);
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+}
+.pillar:nth-child(2) .pillar-icon{background:#5a8a4f}
+.pillar:nth-child(3) .pillar-icon{background:var(--gold);color:var(--green-900)}
+.pillar h4{font-size:1.05rem;color:var(--green-900);font-weight:700;line-height:1.2}
+.pillar .pillar-sub{font-size:.78rem;color:var(--terracotta);font-style:italic;font-weight:600;margin-top:.15rem}
+.pillar ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;border-top:1px solid var(--line);padding-top:1rem}
+.pillar ul li{position:relative;padding-left:1.2rem;font-size:.86rem}
+.pillar ul li::before{
+  content:"";position:absolute;left:0;top:.55rem;
+  width:6px;height:6px;border-radius:50%;background:var(--green-700);
+}
+.pillar:nth-child(3) ul li::before{background:var(--gold)}
+
+.avoid-banner{
+  margin-top:1.5rem;padding:1.1rem 1.75rem;
+  background:var(--red-warn);color:white;border-radius:10px;
+  display:flex;align-items:center;gap:1rem;
+}
+.avoid-banner .x{
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;flex-shrink:0;
+}
+.avoid-banner h5{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.avoid-banner p{font-size:.88rem;font-style:italic;color:rgba(255,255,255,.95)}
+
+/* CRÓNICA */
+.chronic-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}
+.chronic-panel{border-radius:14px;padding:2rem}
+.chronic-panel.loss{background:var(--cream);border-top:5px solid var(--terracotta)}
+.chronic-panel.recover{background:var(--green-900);color:var(--cream)}
+.chronic-panel h4{
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  margin-bottom:1.25rem;padding-bottom:.8rem;border-bottom:1px solid var(--line);
+}
+.chronic-panel.loss h4{color:var(--terracotta)}
+.chronic-panel.recover h4{color:var(--gold);border-bottom-color:rgba(212,168,75,.25)}
+.loss-item{display:flex;gap:1rem;margin-bottom:1.1rem;align-items:flex-start}
+.loss-icon{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(201,123,93,.15);color:var(--terracotta);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;
+}
+.loss-item h5{color:var(--green-900);font-weight:700;font-size:.92rem;margin-bottom:.15rem}
+.loss-item p{font-size:.8rem;color:var(--muted);font-style:italic}
+.recover-item{display:flex;gap:1rem;margin-bottom:1.1rem;align-items:flex-start}
+.recover-num{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--gold);color:var(--green-900);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;flex-shrink:0;
+}
+.recover-item h5{color:var(--gold-soft);font-weight:700;font-size:.92rem;margin-bottom:.15rem}
+.recover-item p{font-size:.8rem;color:rgba(250,246,237,.75);font-style:italic}
+
+/* ALARMAS */
+.alarm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.alarm-card{
+  background:white;border-radius:10px;padding:1.5rem;
+  border-left:4px solid var(--red-warn);
+  display:flex;align-items:center;gap:1rem;
+  transition:all .3s;
+}
+.alarm-card:nth-child(2n){border-left-color:var(--terracotta)}
+.alarm-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.alarm-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(176,74,58,.1);color:var(--red-warn);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;
+}
+.alarm-card:nth-child(2n) .alarm-icon{background:rgba(201,123,93,.12);color:var(--terracotta)}
+.alarm-card p{font-size:.85rem;font-weight:600;color:var(--green-900);line-height:1.3}
+.alarm-banner{
+  margin-top:1.5rem;background:var(--green-900);color:var(--cream);
+  border-radius:10px;padding:1rem 1.5rem;text-align:center;
+  font-size:.85rem;font-style:italic;
+}
+.alarm-banner strong{color:var(--gold);letter-spacing:.05em;text-transform:uppercase;font-size:.7rem;font-style:normal}
+
+/* SII */
+.sii-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}
+.sii-card{background:var(--cream);border-radius:14px;padding:2rem;border-top:5px solid var(--terracotta)}
+.sii-card.green{background:var(--green-900);color:var(--cream);border-top-color:var(--gold)}
+.sii-card h4{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--green-900);font-weight:600;margin-bottom:.3rem;display:flex;align-items:center;gap:.6rem}
+.sii-card.green h4{color:var(--cream)}
+.sii-card .sub{font-size:.78rem;color:var(--terracotta);font-style:italic;font-weight:600;margin-bottom:1.2rem}
+.sii-card.green .sub{color:var(--gold)}
+.sii-card > p{font-size:.92rem;font-style:italic;line-height:1.55;margin-bottom:1.2rem}
+.sii-card ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.2rem}
+.sii-card ul li{position:relative;padding-left:1.2rem;font-size:.88rem}
+.sii-card ul li::before{content:"";position:absolute;left:0;top:.55rem;width:6px;height:6px;border-radius:50%;background:var(--green-700)}
+.subtypes-box{
+  background:white;padding:1rem 1.25rem;border-radius:8px;
+  border-left:4px solid var(--terracotta);
+}
+.subtypes-box h5{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--terracotta);font-weight:700;margin-bottom:.5rem}
+.subtypes-box p{font-size:.83rem;line-height:1.6}
+
+.trigger{display:flex;gap:.85rem;margin-bottom:1rem;align-items:flex-start}
+.trigger-icon{width:34px;height:34px;border-radius:8px;background:var(--gold);color:var(--green-900);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.trigger h5{color:var(--gold-soft);font-weight:700;font-size:.92rem;margin-bottom:.1rem}
+.trigger p{font-size:.8rem;color:rgba(250,246,237,.75);font-style:italic}
+
+/* FODMAPs */
+.fodmap-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2rem}
+.fodmap-list{
+  background:var(--cream);border-radius:14px;overflow:hidden;
+}
+.fodmap-head{padding:1.1rem 1.5rem;color:white;font-weight:700;display:flex;align-items:center;gap:.7rem;font-size:1rem}
+.fodmap-list.high .fodmap-head{background:var(--red-warn)}
+.fodmap-list.low .fodmap-head{background:#5a8a4f}
+.fodmap-body{padding:1.5rem}
+.fodmap-body ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.fodmap-body ul li{font-size:.88rem;line-height:1.4;padding-left:1.5rem;position:relative}
+.fodmap-list.high li::before{content:"✕";position:absolute;left:0;color:var(--red-warn);font-weight:700;font-size:.85rem}
+.fodmap-list.low li::before{content:"✓";position:absolute;left:0;color:#5a8a4f;font-weight:700;font-size:.85rem}
+.fodmap-list li strong{color:var(--green-900);font-weight:700}
+
+.fodmap-info{
+  background:white;border-radius:14px;padding:1.5rem 1.75rem;
+  border-left:5px solid var(--green-700);
+  display:flex;gap:1rem;align-items:flex-start;
+  margin-bottom:1.25rem;
+}
+.fodmap-info .bulb{width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--green-900);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.fodmap-info h4{color:var(--green-900);font-weight:700;margin-bottom:.4rem}
+.fodmap-info p{font-size:.88rem;font-style:italic;color:var(--ink)}
+.phases{
+  margin-top:1.25rem;padding:1rem 1.5rem;
+  background:var(--gold);color:var(--green-900);
+  border-radius:10px;text-align:center;font-style:italic;font-weight:600;font-size:.9rem;
+}
+
+/* HÁBITOS SII */
+.habits-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:2rem}
+.habit{
+  background:var(--cream);border-radius:12px;padding:1.5rem;
+  display:flex;gap:1rem;align-items:flex-start;
+  border-left:4px solid var(--green-700);
+  transition:all .3s;
+}
+.habit:hover{background:white;border-left-width:6px}
+.habit-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(45,95,79,.1);color:var(--green-700);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+}
+.habit h5{color:var(--green-900);font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.habit p{font-size:.82rem;color:var(--muted);line-height:1.5}
+
+/* CROHN VS CU */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+.compare-card{border-radius:14px;overflow:hidden;background:var(--cream)}
+.compare-head{padding:1.5rem 1.75rem;color:white;display:flex;align-items:center;gap:1rem}
+.compare-card.crohn .compare-head{background:var(--terracotta)}
+.compare-card.cu .compare-head{background:var(--green-800)}
+.compare-head h4{font-size:1.4rem;font-weight:700;font-family:'Fraunces',serif}
+.compare-head .sub{font-size:.78rem;font-style:italic;opacity:.9;display:block;margin-top:.15rem;font-weight:400}
+.compare-icon{font-size:2rem}
+.compare-body{padding:1.75rem;display:flex;flex-direction:column;gap:1.1rem}
+.compare-row h5{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:.35rem}
+.compare-card.crohn h5{color:var(--terracotta)}
+.compare-card.cu h5{color:var(--green-700)}
+.compare-row p{font-size:.88rem;color:var(--ink);line-height:1.55}
+
+/* CROHN NUTRICIÓN */
+.stat-banner{
+  background:var(--terracotta);color:white;border-radius:14px;
+  padding:2rem;display:flex;align-items:center;gap:2rem;margin-top:2rem;
+}
+.stat-num{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:700;line-height:1;flex-shrink:0}
+.stat-banner p{font-size:.95rem;line-height:1.5;font-style:italic}
+
+.crohn-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+.crohn-panel{border-radius:14px;overflow:hidden;background:var(--cream)}
+.crohn-panel-head{padding:1rem 1.5rem;color:white;display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:.95rem}
+.crohn-panel.brote .crohn-panel-head{background:var(--red-warn)}
+.crohn-panel.remision .crohn-panel-head{background:#5a8a4f}
+.crohn-panel ul{list-style:none;padding:1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.crohn-panel ul li{position:relative;padding-left:1.2rem;font-size:.88rem;line-height:1.5}
+.crohn-panel.brote li::before{content:"";position:absolute;left:0;top:.6rem;width:6px;height:6px;border-radius:50%;background:var(--red-warn)}
+.crohn-panel.remision li::before{content:"";position:absolute;left:0;top:.6rem;width:6px;height:6px;border-radius:50%;background:#5a8a4f}
+
+/* CU */
+.cu-three{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.cu-mini{background:var(--cream);border-radius:12px;padding:1.5rem;border-left:4px solid var(--terracotta);display:flex;flex-direction:column;gap:.5rem}
+.cu-mini:nth-child(2){border-left-color:var(--green-700)}
+.cu-mini:nth-child(3){border-left-color:#5a8a4f}
+.cu-mini-num{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:700;color:var(--terracotta);line-height:1}
+.cu-mini:nth-child(2) .cu-mini-num{color:var(--green-700)}
+.cu-mini:nth-child(3) .cu-mini-num{color:#5a8a4f}
+.cu-mini h5{color:var(--green-900);font-weight:700;font-size:.95rem}
+.cu-mini p{font-size:.82rem;color:var(--muted);line-height:1.5}
+.cu-foods{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.cu-food-list{border-radius:12px;overflow:hidden}
+.cu-food-list.yes .cu-food-head{background:#5a8a4f;color:white;padding:.9rem 1.25rem;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.6rem}
+.cu-food-list.no .cu-food-head{background:var(--red-warn);color:white;padding:.9rem 1.25rem;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:.6rem}
+.cu-food-list .cu-food-body{background:var(--cream);padding:1.25rem 1.5rem;font-size:.88rem;line-height:1.6}
+
+/* MICRONUTRIENTES TABLA */
+.micro-table-wrap{margin-top:2rem;border-radius:14px;overflow:hidden;background:var(--cream);box-shadow:var(--shadow)}
+.micro-table{width:100%;border-collapse:collapse}
+.micro-table thead{background:var(--green-900);color:var(--gold)}
+.micro-table th{padding:1.1rem 1.25rem;text-align:left;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.micro-table td{padding:1.25rem;font-size:.86rem;line-height:1.5;border-bottom:1px solid var(--line);vertical-align:top}
+.micro-table tr:last-child td{border-bottom:none}
+.micro-table td:first-child{font-weight:700;color:var(--terracotta)}
+.micro-table td:nth-child(3){font-style:italic;color:var(--muted)}
+.micro-tip{
+  background:var(--gold);color:var(--green-900);
+  padding:1rem 1.5rem;text-align:center;font-style:italic;font-weight:600;font-size:.88rem;
+}
+
+/* RESUMEN VISUAL */
+.summary-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.85rem;margin-top:2rem}
+.summary-card{background:var(--cream);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s}
+.summary-card:hover{transform:translateY(-6px)}
+.summary-head{padding:1rem;color:white;text-align:center}
+.summary-card:nth-child(1) .summary-head{background:#5a8a4f}
+.summary-card:nth-child(2) .summary-head{background:var(--green-800)}
+.summary-card:nth-child(3) .summary-head{background:var(--gold);color:var(--green-900)}
+.summary-card:nth-child(4) .summary-head{background:var(--terracotta)}
+.summary-card:nth-child(5) .summary-head{background:var(--red-warn)}
+.summary-icon{font-size:1.5rem;margin-bottom:.3rem}
+.summary-head h5{font-weight:700;font-size:.92rem}
+.summary-body{padding:1.25rem 1rem;display:flex;flex-direction:column;gap:.85rem;flex:1}
+.summary-body .focus-row h6{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--green-700);margin-bottom:.3rem}
+.summary-body .focus-row p{font-size:.82rem;font-style:italic;font-weight:600;color:var(--ink)}
+.yn-row{padding-top:.7rem;border-top:1px solid var(--line)}
+.yn-row.no{padding-top:.7rem;border-top:1px solid var(--line)}
+.yn-row h6{font-size:.7rem;font-weight:700;margin-bottom:.4rem;display:flex;align-items:center;gap:.3rem}
+.yn-row.yes h6{color:#5a8a4f}
+.yn-row.no h6{color:var(--red-warn)}
+.yn-row p{font-size:.78rem;color:var(--muted);line-height:1.5}
+
+/* CONCLUSIONES */
+.takeaways{margin-top:2rem;display:flex;flex-direction:column;gap:.9rem}
+.takeaway{
+  background:var(--cream);border-radius:10px;
+  display:flex;align-items:stretch;
+  overflow:hidden;
+  transition:all .3s;
+}
+.takeaway:hover{transform:translateX(8px);box-shadow:var(--shadow)}
+.takeaway-num{
+  background:var(--green-900);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  width:80px;flex-shrink:0;font-family:'Fraunces',serif;
+  font-size:1.6rem;font-weight:700;
+}
+.takeaway-body{padding:1.25rem 1.75rem}
+.takeaway-body h5{color:var(--green-900);font-weight:700;font-size:1.05rem;margin-bottom:.4rem}
+.takeaway-body p{font-size:.88rem;color:var(--muted);font-style:italic;line-height:1.55}
+
+/* QUIZ */
+.quiz-section{background:var(--green-900);color:var(--cream);padding:5rem 4rem}
+.quiz-section .section-tag{color:var(--gold)}
+.quiz-section .section-title{color:var(--cream)}
+.quiz-section .section-title em{color:var(--gold-soft)}
+.quiz-section .section-subtitle{color:rgba(250,246,237,.7)}
+.quiz-card{
+  background:rgba(250,246,237,.04);
+  border:1px solid rgba(212,168,75,.2);
+  border-radius:14px;padding:2.5rem;
+  margin-top:2rem;
+}
+.quiz-progress{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.quiz-progress span{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.quiz-bar{height:4px;background:rgba(212,168,75,.15);border-radius:2px;overflow:hidden;flex:1;margin:0 1.5rem}
+.quiz-bar-fill{height:100%;background:var(--gold);width:20%;transition:width .4s}
+.quiz-question{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:500;line-height:1.4;margin-bottom:1.5rem;color:var(--cream)}
+.quiz-options{display:flex;flex-direction:column;gap:.7rem}
+.quiz-option{
+  background:rgba(250,246,237,.04);
+  border:1px solid rgba(212,168,75,.15);
+  border-radius:10px;padding:1rem 1.5rem;
+  font-family:inherit;font-size:.92rem;
+  color:var(--cream);text-align:left;
+  cursor:pointer;transition:all .25s;
+  display:flex;align-items:center;gap:1rem;
+}
+.quiz-option:hover:not(:disabled){background:rgba(212,168,75,.1);border-color:var(--gold)}
+.quiz-option .opt-letter{
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(212,168,75,.15);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.85rem;flex-shrink:0;
+  transition:all .25s;
+}
+.quiz-option.correct{background:rgba(90,138,79,.2);border-color:#7cb56e}
+.quiz-option.correct .opt-letter{background:#7cb56e;color:white}
+.quiz-option.wrong{background:rgba(176,74,58,.2);border-color:var(--red-warn)}
+.quiz-option.wrong .opt-letter{background:var(--red-warn);color:white}
+.quiz-option:disabled{cursor:default}
+.quiz-feedback{
+  margin-top:1.5rem;padding:1.25rem 1.5rem;border-radius:10px;
+  background:rgba(212,168,75,.08);border-left:4px solid var(--gold);
+  font-size:.9rem;line-height:1.55;display:none;
+}
+.quiz-feedback.show{display:block;animation:fadeIn .3s}
+.quiz-feedback strong{color:var(--gold);text-transform:uppercase;font-size:.7rem;letter-spacing:.2em;display:block;margin-bottom:.5rem}
+.quiz-controls{margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center}
+.btn-next{
+  background:var(--gold);color:var(--green-900);
+  border:none;padding:.85rem 2rem;border-radius:8px;
+  font-family:inherit;font-weight:700;font-size:.85rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  cursor:pointer;transition:all .25s;
+}
+.btn-next:hover{background:var(--gold-soft);transform:translateX(4px)}
+.btn-next:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.quiz-result{display:none;text-align:center;padding:2rem 0}
+.quiz-result.show{display:block}
+.quiz-result .score{font-family:'Fraunces',serif;font-size:5rem;font-weight:700;color:var(--gold);line-height:1}
+.quiz-result h3{font-family:'Fraunces',serif;font-size:1.6rem;font-style:italic;color:var(--cream);margin:1rem 0;font-weight:500}
+.quiz-result p{color:rgba(250,246,237,.75);max-width:500px;margin:0 auto 1.5rem}
+
+/* FOOTER */
+footer{
+  background:var(--green-900);color:rgba(250,246,237,.7);
+  padding:3rem 4rem;
+  border-top:6px solid var(--gold);
+  text-align:center;
+}
+footer .author{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--cream);font-weight:600;margin-bottom:.4rem}
+footer .author em{color:var(--gold-soft);font-style:italic}
+footer p{font-size:.82rem;line-height:1.6;font-style:italic}
+footer .uni{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.15em;font-size:.75rem;margin-top:1.2rem;font-style:normal}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .topbar-inner{padding:.85rem 1.25rem;gap:1rem}
+  .brand{padding-right:1rem}
+  .factory-grid,.mech-grid,.pillars-grid,.alarm-grid,.cu-three{grid-template-columns:1fr}
+  .barrier-wrap,.lact-grid,.chronic-grid,.sii-grid,.fodmap-grid,.compare-grid,.crohn-grid,.cu-foods,.habits-grid{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:repeat(2,1fr)}
+  .hero,section.content,.quiz-section,footer{padding-left:2rem;padding-right:2rem}
+  .intestine-decor{display:none}
+}
+@media(max-width:600px){
+  .brand-text{display:none}
+  .topbar-inner{padding:.7rem 1rem;gap:.75rem}
+  .brand{padding-right:.75rem}
+  .duration-card{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:1fr}
+  .stat-banner{flex-direction:column;text-align:center;gap:1rem}
+  .micro-table th:nth-child(3),.micro-table td:nth-child(3){display:none}
+  .takeaway-num{width:60px;font-size:1.3rem}
+  .hero,section.content,.quiz-section,footer{padding-left:1.25rem;padding-right:1.25rem}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div class="brand-text">
+        <span class="brand-tag">UCM · Nutrición</span>
+        <span class="brand-title">Fisiología <em>Intestinal</em></span>
+      </div>
+    </div>
+    <ul class="nav-list">
+      <li><a href="#agenda" class="active"><span class="nav-num">·</span> Agenda</a></li>
+      <li><a href="#parte1"><span class="nav-num">01</span> Intestino sano</a></li>
+      <li><a href="#parte2"><span class="nav-num">02</span> Diarrea</a></li>
+      <li><a href="#mecanismos"><span class="nav-num">03</span> Mecanismos</a></li>
+      <li><a href="#lactosa"><span class="nav-num">04</span> Lactosa</a></li>
+      <li><a href="#aguda"><span class="nav-num">05</span> Aguda</a></li>
+      <li><a href="#cronica"><span class="nav-num">06</span> Crónica</a></li>
+      <li><a href="#alarmas"><span class="nav-num">07</span> Alarmas</a></li>
+      <li><a href="#sii"><span class="nav-num">08</span> SII</a></li>
+      <li><a href="#fodmaps"><span class="nav-num">09</span> FODMAPs</a></li>
+      <li><a href="#eii"><span class="nav-num">10</span> EII</a></li>
+      <li><a href="#micro"><span class="nav-num">11</span> Micronutrientes</a></li>
+      <li><a href="#resumen"><span class="nav-num">12</span> Resumen</a></li>
+      <li><a href="#quiz"><span class="nav-num">★</span> Quiz</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bar"></div>
+  <div class="hero-tag">Universidad Católica de Manizales</div>
+  <h1>Fisiología Intestinal<br><em>y Nutrición Clínica</em></h1>
+  <div class="hero-divider"></div>
+  <p class="hero-subtitle">Diarrea aguda y crónica · Síndrome de Intestino Irritable · Crohn y Colitis Ulcerativa. Una clase práctica con enfoque desde el plato.</p>
+  <div class="hero-author">
+    <strong>Juan David Serna Zuluaga · MD, MSc</strong>
+    <span>Magíster en Educación y Transformación Digital</span>
+    <span>Médico Docente · Programa de Nutrición y Dietética</span>
+  </div>
+  <svg class="intestine-decor" viewBox="0 0 200 200" fill="none">
+    <path d="M40 40 Q40 20 60 20 L140 20 Q160 20 160 40 L160 60 Q160 80 140 80 L60 80 Q40 80 40 100 L40 120 Q40 140 60 140 L140 140 Q160 140 160 160 L160 180" stroke="var(--gold)" stroke-width="14" stroke-linecap="round" fill="none"/>
+  </svg>
+</section>
+
+<!-- AGENDA -->
+<section class="content" id="agenda">
+  <div class="section-tag">Agenda</div>
+  <h2 class="section-title">Cinco temas, <em>un mismo enfoque</em></h2>
+  <p class="section-subtitle">En cada tema veremos QUÉ comer, QUÉ evitar y POR QUÉ.</p>
+
+  <div class="agenda-grid">
+    <div class="agenda-card">
+      <div class="agenda-num">01</div>
+      <div class="agenda-icon">🧬</div>
+      <h3>Cómo funciona</h3>
+      <p>el intestino sano</p>
+    </div>
+    <div class="agenda-card">
+      <div class="agenda-num">02</div>
+      <div class="agenda-icon">💧</div>
+      <h3>Diarrea aguda</h3>
+      <p>y crónica</p>
+    </div>
+    <div class="agenda-card">
+      <div class="agenda-num">03</div>
+      <div class="agenda-icon">🍽️</div>
+      <h3>Tipos de diarrea</h3>
+      <p>y qué comer</p>
+    </div>
+    <div class="agenda-card">
+      <div class="agenda-num">04</div>
+      <div class="agenda-icon">💗</div>
+      <h3>Intestino</h3>
+      <p>irritable (SII)</p>
+    </div>
+    <div class="agenda-card">
+      <div class="agenda-num">05</div>
+      <div class="agenda-icon">🩺</div>
+      <h3>Crohn y</h3>
+      <p>Colitis Ulcerativa</p>
+    </div>
+  </div>
+  <div class="callout">Enfoque práctico: en cada tema veremos QUÉ comer, QUÉ evitar y POR QUÉ.</div>
+</section>
+
+<!-- PARTE 1 -->
+<section class="content" id="parte1">
+  <div class="section-tag">Parte 1 · Fisiología</div>
+  <h2 class="section-title">¿Cómo funciona <em>nuestro intestino?</em></h2>
+  <p class="section-subtitle">La fisiología explicada como una fábrica de nutrientes. Un tubo de 7 metros donde cada sección tiene una tarea.</p>
+
+  <div class="factory-grid">
+    <div class="factory-card">
+      <div class="factory-icon">🧪</div>
+      <h3>Intestino Delgado</h3>
+      <div class="meas">~6 metros</div>
+      <ul>
+        <li>Termina de romper los alimentos</li>
+        <li>Absorbe casi todos los nutrientes</li>
+        <li>Hierro, calcio, vitaminas y proteínas</li>
+        <li>Recibe enzimas del páncreas y bilis</li>
+      </ul>
+    </div>
+    <div class="factory-card">
+      <div class="factory-icon">🦠</div>
+      <h3>Colon (Intestino Grueso)</h3>
+      <div class="meas">~1.5 metros</div>
+      <ul>
+        <li>Absorbe agua y sales (electrolitos)</li>
+        <li>Hogar de la microbiota (bacterias buenas)</li>
+        <li>Fermenta fibra → produce energía local</li>
+        <li>Forma y almacena las heces</li>
+      </ul>
+    </div>
+    <div class="factory-card">
+      <div class="factory-icon">💧</div>
+      <h3>Agua y Electrolitos</h3>
+      <div class="meas">9 L al día</div>
+      <ul>
+        <li>Tomamos ~2 L y secretamos ~7 L más</li>
+        <li>El intestino reabsorbe el 99%</li>
+        <li>Solo se pierden ~100 mL en heces</li>
+        <li>Si falla → diarrea y deshidratación</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">Idea clave: si el intestino se inflama o irrita, falla la absorción → desnutrición y diarrea.</div>
+
+  <h3 style="font-family:'Fraunces',serif;font-size:1.6rem;color:var(--green-900);margin-top:3.5rem;margin-bottom:.4rem;font-weight:600">La barrera intestinal</h3>
+  <p style="color:var(--muted);font-style:italic;margin-bottom:2rem">Una pared de células + bacterias amigas que protegen al cuerpo</p>
+
+  <div class="barrier-wrap">
+    <div class="barrier-layers">
+      <div class="layer">
+        <div class="layer-icon">💧</div>
+        <div><h4>Capa 1: Moco</h4><p>Protege la pared del contacto directo</p></div>
+      </div>
+      <div class="layer">
+        <div class="layer-icon">🧪</div>
+        <div><h4>Capa 2: Células del intestino</h4><p>Filtran qué pasa al torrente sanguíneo</p></div>
+      </div>
+      <div class="layer">
+        <div class="layer-icon">🦠</div>
+        <div><h4>Capa 3: Microbiota</h4><p>Bacterias que defienden y nutren al colon</p></div>
+      </div>
+    </div>
+    <div class="fiber-box">
+      <div class="fiber-tag">🌱 ¿Por qué importa en nutrición?</div>
+      <h3>La microbiota se alimenta de fibra</h3>
+      <p class="intro">Cuando come fibra, produce sustancias que:</p>
+      <ul class="fiber-list">
+        <li>Nutren las células del colon</li>
+        <li>Reducen inflamación intestinal</li>
+        <li>Mejoran la barrera (menos permeable)</li>
+        <li>Refuerzan la inmunidad</li>
+      </ul>
+      <div class="fiber-tip">Más fibra de frutas, verduras y legumbres = microbiota más fuerte</div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTE 2 - DIARREA -->
+<section class="content" id="parte2">
+  <div class="section-tag">Parte 2 · Diarrea</div>
+  <h2 class="section-title">Diarrea: cuando el intestino <em>pierde el control del agua</em></h2>
+  <p class="section-subtitle">Definición práctica y clasificación por duración → enfoque desde el plato.</p>
+
+  <div class="def-box">
+    <div class="info-icon">i</div>
+    <div>
+      <h4>¿Qué es diarrea, en lenguaje sencillo?</h4>
+      <p>3 o más deposiciones líquidas o blandas al día, o un volumen mayor a 200 g (200 mL) en 24 horas. Las heces tienen más agua de lo normal y, a veces, salen con urgencia.</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab-buttons">
+      <button class="tab-btn active" data-tab="aguda">Aguda<span class="duration">≤ 14 días</span></button>
+      <button class="tab-btn" data-tab="subaguda">Subaguda<span class="duration">14 – 30 días</span></button>
+      <button class="tab-btn" data-tab="cronicaT">Crónica<span class="duration">&gt; 30 días</span></button>
+    </div>
+
+    <div class="tab-content active" data-tab="aguda">
+      <div class="duration-card">
+        <div>
+          <h4>Causa más común</h4>
+          <p>Infecciones (virus, bacterias, parásitos). Es la presentación más frecuente en consulta.</p>
+        </div>
+        <div>
+          <h4>Enfoque nutricional</h4>
+          <div class="focus">Foco: hidratación + alimentación temprana</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" data-tab="subaguda">
+      <div class="duration-card subaguda">
+        <div>
+          <h4>Causa más común</h4>
+          <p>Persistente: puede ser parásitos, intolerancias o post-infección. Suele requerir estudio dirigido.</p>
+        </div>
+        <div>
+          <h4>Enfoque nutricional</h4>
+          <div class="focus">Foco: identificar el alimento o causa que la mantiene</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content" data-tab="cronicaT">
+      <div class="duration-card cronica">
+        <div>
+          <h4>Causa más común</h4>
+          <p>Suele ser inflamatoria, malabsortiva, osmótica o secretora. El paciente pierde nutrientes a diario.</p>
+        </div>
+        <div>
+          <h4>Enfoque nutricional</h4>
+          <div class="focus">Foco: tratar la causa + recuperar peso y nutrientes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MECANISMOS -->
+<section class="content" id="mecanismos">
+  <div class="section-tag">Parte 2 · Mecanismos</div>
+  <h2 class="section-title">Tres tipos de diarrea <em>según el mecanismo</em></h2>
+  <p class="section-subtitle">Por qué cada una requiere un enfoque nutricional distinto.</p>
+
+  <div class="mech-grid">
+    <div class="mech-card inflam">
+      <div class="mech-header"><span class="mech-icon">⚠️</span> Inflamatoria</div>
+      <div class="mech-body">
+        <div class="mech-row"><h5>¿Qué pasa?</h5><p>El intestino está inflamado y hasta sangra</p></div>
+        <div class="mech-row"><h5>Causa típica</h5><p>Daño en la pared (infecciones invasivas, Crohn, CU)</p></div>
+        <div class="mech-row"><h5>Cómo se reconoce</h5><p>Heces con moco o sangre · fiebre · dolor abdominal</p></div>
+        <div class="mech-action">
+          <strong>Acción nutricional</strong>
+          Dieta blanda, baja en fibra dura, evitar irritantes (picante, café, alcohol).
+        </div>
+      </div>
+    </div>
+    <div class="mech-card osmot">
+      <div class="mech-header"><span class="mech-icon">🥛</span> Osmótica</div>
+      <div class="mech-body">
+        <div class="mech-row"><h5>¿Qué pasa?</h5><p>Algo en el alimento 'jala' agua hacia el intestino</p></div>
+        <div class="mech-row"><h5>Causa típica</h5><p>El cuerpo no digiere/absorbe ese alimento (lactosa, fructosa, sorbitol)</p></div>
+        <div class="mech-row"><h5>Cómo se reconoce</h5><p>Cede al ayunar · gases · distensión · alivio al evitar el alimento</p></div>
+        <div class="mech-action">
+          <strong>Acción nutricional</strong>
+          Identificar y RETIRAR el alimento culpable. Caso típico: intolerancia a lactosa.
+        </div>
+      </div>
+    </div>
+    <div class="mech-card secret">
+      <div class="mech-header"><span class="mech-icon">💧</span> Secretora</div>
+      <div class="mech-body">
+        <div class="mech-row"><h5>¿Qué pasa?</h5><p>El intestino BOTA agua, aunque no comas</p></div>
+        <div class="mech-row"><h5>Causa típica</h5><p>Toxinas o tumores activan la secreción (cólera, E. coli, laxantes)</p></div>
+        <div class="mech-row"><h5>Cómo se reconoce</h5><p>Diarrea muy abundante · NO cede al ayunar · alto riesgo de deshidratación</p></div>
+        <div class="mech-action">
+          <strong>Acción nutricional</strong>
+          PRIORIDAD: hidratación con sales de rehidratación oral (SRO). Comer pronto.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LACTOSA -->
+<section class="content" id="lactosa">
+  <div class="section-tag">Parte 2 · Diarrea osmótica</div>
+  <h2 class="section-title">Intolerancia <em>a la lactosa</em></h2>
+  <p class="section-subtitle">Ejemplo clásico de diarrea OSMÓTICA por mala absorción de un azúcar.</p>
+
+  <div class="lact-grid">
+    <div class="lact-steps">
+      <h4>¿Qué pasa en el intestino?</h4>
+      <div class="step"><div class="step-num">1</div><p>Falta la enzima <strong>lactasa</strong> (la enzima que degrada la lactosa)</p></div>
+      <div class="step"><div class="step-num">2</div><p>La lactosa NO se absorbe → llega entera al colon</p></div>
+      <div class="step"><div class="step-num">3</div><p>Ahí 'jala' agua → diarrea + bacterias la fermentan → gases, hinchazón, dolor</p></div>
+      <div class="symptom-box">
+        <h5>Síntomas típicos (30 min – 2 horas tras lácteos)</h5>
+        <p>Distensión · gases · cólicos · diarrea · borborigmos (ruidos del intestino)</p>
+      </div>
+    </div>
+
+    <div class="strategies">
+      <h4>🍴 Manejo nutricional</h4>
+      <p class="lead">3 estrategias prácticas</p>
+      <div class="strat">
+        <div class="strat-letter">A</div>
+        <div class="strat-content">
+          <h5>Reducir, no eliminar</h5>
+          <p>La mayoría tolera 12 g de lactosa al día (≈ 1 vaso de leche). Repartir en pequeñas dosis con comida.</p>
+        </div>
+      </div>
+      <div class="strat">
+        <div class="strat-letter">B</div>
+        <div class="strat-content">
+          <h5>Elegir lácteos bajos en lactosa</h5>
+          <p>Yogur (bacterias ya digieren la lactosa), quesos curados/madurados, leche deslactosada.</p>
+        </div>
+      </div>
+      <div class="strat">
+        <div class="strat-letter">C</div>
+        <div class="strat-content">
+          <h5>Cuidar el calcio y la vitamina D</h5>
+          <p>Si reduce lácteos: brócoli, almendras, sardinas, tofu enriquecido, bebidas vegetales fortificadas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIARREA AGUDA -->
+<section class="content" id="aguda">
+  <div class="section-tag">Parte 2 · Diarrea aguda</div>
+  <h2 class="section-title">Diarrea aguda: <em>hidratar primero, alimentar pronto</em></h2>
+  <p class="section-subtitle">La regla moderna: NO ayuno prolongado. Comer ayuda a recuperarse antes.</p>
+
+  <div class="pillars-grid">
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-icon">💧</div>
+        <div>
+          <h4>1. Hidratación</h4>
+          <div class="pillar-sub">El pilar #1</div>
+        </div>
+      </div>
+      <ul>
+        <li>Suero oral (SRO) en sorbos frecuentes</li>
+        <li>Caldos claros, agua de arroz</li>
+        <li>Evitar bebidas muy azucaradas o gaseosas</li>
+        <li>Vigilar signos de deshidratación</li>
+      </ul>
+    </div>
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-icon">🍽️</div>
+        <div>
+          <h4>2. Realimentación temprana</h4>
+          <div class="pillar-sub">Dentro de las primeras 4–6 horas</div>
+        </div>
+      </div>
+      <ul>
+        <li>No esperar a que pare la diarrea</li>
+        <li>Empezar con tolerancia: porciones pequeñas</li>
+        <li>Continuar lactancia en lactantes</li>
+        <li>Comida casera, blanda y frecuente</li>
+      </ul>
+    </div>
+    <div class="pillar">
+      <div class="pillar-head">
+        <div class="pillar-icon">🍞</div>
+        <div>
+          <h4>3. Selección de alimentos</h4>
+          <div class="pillar-sub">Fáciles de digerir</div>
+        </div>
+      </div>
+      <ul>
+        <li>Arroz blanco, papa, plátano maduro</li>
+        <li>Pollo o pescado a la plancha</li>
+        <li>Yogur natural (probióticos)</li>
+        <li>Manzana cocida, zanahoria, pan tostado</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="avoid-banner">
+    <div class="x">✕</div>
+    <div>
+      <h5>Evitar mientras dure el episodio:</h5>
+      <p>Lácteos enteros · grasas abundantes · café · alcohol · picante · jugos azucarados · alimentos crudos sospechosos</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIARREA CRÓNICA -->
+<section class="content" id="cronica">
+  <div class="section-tag">Parte 2 · Diarrea crónica</div>
+  <h2 class="section-title">Diarrea crónica: <em>pensar en el estado nutricional</em></h2>
+  <p class="section-subtitle">Cuando dura más de un mes, el cuerpo pierde nutrientes a diario.</p>
+
+  <div class="chronic-grid">
+    <div class="chronic-panel loss">
+      <h4>Lo que el paciente está perdiendo</h4>
+      <div class="loss-item">
+        <div class="loss-icon">💧</div>
+        <div><h5>Agua y electrolitos</h5><p>Sodio, potasio, cloro · riesgo de deshidratación y arritmias</p></div>
+      </div>
+      <div class="loss-item">
+        <div class="loss-icon">⚡</div>
+        <div><h5>Energía (calorías)</h5><p>Pérdida de peso, debilidad, sarcopenia (pérdida de músculo)</p></div>
+      </div>
+      <div class="loss-item">
+        <div class="loss-icon">🐟</div>
+        <div><h5>Proteínas</h5><p>Albúmina baja, edemas, mala cicatrización, defensas bajas</p></div>
+      </div>
+      <div class="loss-item">
+        <div class="loss-icon">🍎</div>
+        <div><h5>Vitaminas y minerales</h5><p>Hierro (anemia), B12, vitamina D, calcio, zinc, magnesio</p></div>
+      </div>
+      <div class="loss-item">
+        <div class="loss-icon">🫧</div>
+        <div><h5>Grasas (si hay malabsorción)</h5><p>Heces con grasa (esteatorrea) · pérdida de A, D, E, K</p></div>
+      </div>
+    </div>
+
+    <div class="chronic-panel recover">
+      <h4>Plan nutricional de recuperación</h4>
+      <div class="recover-item"><div class="recover-num">1</div><div><h5>Calorías altas, comidas pequeñas</h5><p>5–6 tomas al día · ~30–35 kcal/kg si hay desnutrición</p></div></div>
+      <div class="recover-item"><div class="recover-num">2</div><div><h5>Proteína de calidad</h5><p>1.2–1.5 g/kg/día · pollo, pescado, huevo, claras, lácteos sin lactosa</p></div></div>
+      <div class="recover-item"><div class="recover-num">3</div><div><h5>Reponer micronutrientes</h5><p>Hierro, zinc, B12, vitamina D, ácido fólico (según déficit)</p></div></div>
+      <div class="recover-item"><div class="recover-num">4</div><div><h5>Probióticos y fibra soluble</h5><p>Yogur, kéfir, plátano, avena · ayudan a la microbiota</p></div></div>
+      <div class="recover-item"><div class="recover-num">5</div><div><h5>Adaptar la dieta a la causa</h5><p>Sin lactosa, sin gluten, baja en grasa, FODMAPs, etc.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ALARMAS -->
+<section class="content" id="alarmas">
+  <div class="section-tag">Parte 2 · Alarmas</div>
+  <h2 class="section-title">Señales <em>de alarma</em></h2>
+  <p class="section-subtitle">El nutricionista debe reconocer estas señales y derivar de inmediato.</p>
+
+  <div class="alarm-grid">
+    <div class="alarm-card"><div class="alarm-icon">⚠️</div><p>Sangre o moco abundante en heces</p></div>
+    <div class="alarm-card"><div class="alarm-icon">🌡️</div><p>Fiebre alta o persistente</p></div>
+    <div class="alarm-card"><div class="alarm-icon">⚖️</div><p>Pérdida de peso &gt; 5% sin razón clara</p></div>
+    <div class="alarm-card"><div class="alarm-icon">💧</div><p>Signos de deshidratación severa</p></div>
+    <div class="alarm-card"><div class="alarm-icon">🌙</div><p>Diarrea nocturna o que despierta</p></div>
+    <div class="alarm-card"><div class="alarm-icon">⚠️</div><p>Dolor abdominal intenso o constante</p></div>
+  </div>
+
+  <div class="alarm-banner">
+    <strong>Deshidratación severa:</strong> boca seca · ojos hundidos · piel sin elasticidad · poca o nada de orina · somnolencia
+  </div>
+</section>
+
+<!-- SII -->
+<section class="content" id="sii">
+  <div class="section-tag">Parte 3 · SII</div>
+  <h2 class="section-title">Síndrome de <em>Intestino Irritable</em></h2>
+  <p class="section-subtitle">El intestino que duele sin estar enfermo en exámenes. Es funcional: no hay daño visible, pero los síntomas son muy reales.</p>
+
+  <div class="sii-grid">
+    <div class="sii-card">
+      <h4>💗 ¿Cómo se reconoce?</h4>
+      <div class="sub">Criterios de Roma IV (versión simple)</div>
+      <p>Dolor abdominal recurrente al menos 1 día por semana en los últimos 3 meses, asociado a 2 o más de:</p>
+      <ul>
+        <li>Se relaciona con la defecación</li>
+        <li>Cambia la frecuencia de las heces</li>
+        <li>Cambia la forma o consistencia de las heces</li>
+      </ul>
+      <div class="subtypes-box">
+        <h5>Subtipos según las heces</h5>
+        <p><strong>SII-D:</strong> predomina diarrea<br>
+        <strong>SII-E:</strong> predomina estreñimiento<br>
+        <strong>SII-M:</strong> mixto (alterna ambos)<br>
+        <strong>SII-NC:</strong> no clasificable</p>
+      </div>
+    </div>
+
+    <div class="sii-card green">
+      <h4>Lo que lo activa</h4>
+      <div class="sub">El intestino y el cerebro hablan constantemente</div>
+      <p>En el SII, esa conversación está alterada.</p>
+      <div class="trigger">
+        <div class="trigger-icon">🍴</div>
+        <div><h5>Ciertos alimentos</h5><p>FODMAPs, lácteos, gluten en algunos casos</p></div>
+      </div>
+      <div class="trigger">
+        <div class="trigger-icon">⚠️</div>
+        <div><h5>Estrés y ansiedad</h5><p>El cerebro envía señales que irritan al intestino</p></div>
+      </div>
+      <div class="trigger">
+        <div class="trigger-icon">🦠</div>
+        <div><h5>Microbiota alterada</h5><p>A veces tras una infección intestinal previa</p></div>
+      </div>
+      <div class="trigger">
+        <div class="trigger-icon">💗</div>
+        <div><h5>Hipersensibilidad</h5><p>El intestino siente más de lo normal</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FODMAPs -->
+<section class="content" id="fodmaps">
+  <div class="section-tag">Parte 3 · FODMAPs</div>
+  <h2 class="section-title">La dieta baja en <em>FODMAPs</em></h2>
+  <p class="section-subtitle">La herramienta estrella para SII. Reduce los azúcares fermentables que el intestino absorbe mal.</p>
+
+  <div class="fodmap-info">
+    <div class="bulb">💡</div>
+    <div>
+      <h4>¿Qué son los FODMAPs?</h4>
+      <p>Azúcares y fibras que algunas personas no digieren bien. Llegan al colon, fermentan, producen gas y atraen agua. En personas sensibles → distensión, dolor y diarrea.</p>
+    </div>
+  </div>
+
+  <div class="fodmap-grid">
+    <div class="fodmap-list high">
+      <div class="fodmap-head">✕ ALTOS en FODMAPs (limitar)</div>
+      <div class="fodmap-body">
+        <ul>
+          <li><strong>Frutas:</strong> manzana, pera, mango, sandía, cereza</li>
+          <li><strong>Verduras:</strong> cebolla, ajo, brócoli, coliflor</li>
+          <li><strong>Lácteos con lactosa:</strong> leche, yogur, helado</li>
+          <li><strong>Legumbres:</strong> fríjol, lenteja, garbanzo (en exceso)</li>
+          <li><strong>Trigo y centeno</strong> (en grandes cantidades)</li>
+          <li><strong>Edulcorantes:</strong> sorbitol, manitol, xilitol</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fodmap-list low">
+      <div class="fodmap-head">✓ BAJOS en FODMAPs (preferir)</div>
+      <div class="fodmap-body">
+        <ul>
+          <li><strong>Frutas:</strong> banano, naranja, fresa, kiwi, piña</li>
+          <li><strong>Verduras:</strong> zanahoria, espinaca, calabacín, pepino</li>
+          <li><strong>Lácteos sin lactosa</strong> o vegetales (almendra, arroz)</li>
+          <li><strong>Proteínas:</strong> pollo, pescado, huevo, carne, tofu</li>
+          <li><strong>Cereales:</strong> arroz, avena, quinoa, maíz</li>
+          <li><strong>Endulzantes:</strong> azúcar común, miel en poca cantidad</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="phases">Importante: no es para siempre. 3 fases: eliminación (4–6 sem) → reintroducción → personalización.</div>
+
+  <h3 style="font-family:'Fraunces',serif;font-size:1.6rem;color:var(--green-900);margin-top:3.5rem;margin-bottom:.4rem;font-weight:600">Más allá de los FODMAPs</h3>
+  <p style="color:var(--muted);font-style:italic;margin-bottom:1.5rem">Estrategias complementarias para ofrecer al paciente.</p>
+
+  <div class="habits-grid">
+    <div class="habit"><div class="habit-icon">📋</div><div><h5>Comidas pequeñas y frecuentes</h5><p>5–6 al día · masticar despacio · no acostarse después de comer · evitar comidas muy grandes que distienden el intestino.</p></div></div>
+    <div class="habit"><div class="habit-icon">💧</div><div><h5>Hidratación adecuada</h5><p>1.5–2 L de agua al día · limitar café, té negro y bebidas con gas que aumentan los gases y la urgencia.</p></div></div>
+    <div class="habit"><div class="habit-icon">🌱</div><div><h5>Fibra soluble vs insoluble</h5><p>Preferir fibra soluble (avena, banano, zanahoria, psyllium) · cuidado con el salvado de trigo en SII-D.</p></div></div>
+    <div class="habit"><div class="habit-icon">🦠</div><div><h5>Probióticos seleccionados</h5><p>Algunas cepas (Bifidobacterium, Lactobacillus) reducen distensión y dolor · evaluar caso a caso.</p></div></div>
+    <div class="habit"><div class="habit-icon">💗</div><div><h5>Manejo del estrés</h5><p>El eje cerebro–intestino es real · técnicas de respiración, ejercicio regular, sueño suficiente, terapia.</p></div></div>
+    <div class="habit"><div class="habit-icon">✕</div><div><h5>Limitar irritantes</h5><p>Picante, alcohol, fritos, edulcorantes (sorbitol, manitol) y exceso de cafeína empeoran los síntomas.</p></div></div>
+  </div>
+</section>
+
+<!-- EII -->
+<section class="content" id="eii">
+  <div class="section-tag">Parte 4 · EII</div>
+  <h2 class="section-title">Enfermedad <em>Inflamatoria Intestinal</em></h2>
+  <p class="section-subtitle">Crohn y Colitis Ulcerativa → cuando el intestino se inflama de verdad. Dos primas, no gemelas.</p>
+
+  <div class="compare-grid">
+    <div class="compare-card crohn">
+      <div class="compare-head">
+        <div class="compare-icon">🩺</div>
+        <div>
+          <h4>Enfermedad de Crohn</h4>
+          <span class="sub">La que 'salta' por el tubo</span>
+        </div>
+      </div>
+      <div class="compare-body">
+        <div class="compare-row"><h5>¿Dónde?</h5><p>Cualquier parte de la boca al ano · más en íleon (final del intestino delgado)</p></div>
+        <div class="compare-row"><h5>¿Cómo?</h5><p>Inflama TODA la pared (profundo) · en parches (zonas sanas y enfermas)</p></div>
+        <div class="compare-row"><h5>Síntomas típicos</h5><p>Dolor abdominal, diarrea, pérdida de peso, fiebre, fístulas</p></div>
+        <div class="compare-row"><h5>Riesgo nutricional</h5><p><strong style="color:var(--red-warn)">ALTO</strong> · malabsorción, déficit de B12, hierro, grasas, vitaminas</p></div>
+      </div>
+    </div>
+    <div class="compare-card cu">
+      <div class="compare-head">
+        <div class="compare-icon">🧬</div>
+        <div>
+          <h4>Colitis Ulcerativa</h4>
+          <span class="sub">La que afecta solo el colon</span>
+        </div>
+      </div>
+      <div class="compare-body">
+        <div class="compare-row"><h5>¿Dónde?</h5><p>SOLO el colon y el recto · empieza en el recto y sube</p></div>
+        <div class="compare-row"><h5>¿Cómo?</h5><p>Inflama solo la capa interna · de forma continua (sin parches)</p></div>
+        <div class="compare-row"><h5>Síntomas típicos</h5><p>Diarrea con sangre y moco, urgencia, dolor en la parte baja del abdomen</p></div>
+        <div class="compare-row"><h5>Riesgo nutricional</h5><p><strong style="color:var(--gold)">MODERADO</strong> · sangrado → anemia · pérdida de proteínas en brotes</p></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Fraunces',serif;font-size:1.5rem;color:var(--green-900);margin-top:3.5rem;margin-bottom:.4rem;font-weight:600">Nutrición en Crohn: el desafío de absorber lo suficiente</h3>
+  <p style="color:var(--muted);font-style:italic;margin-bottom:1.5rem">Como inflama el intestino delgado, la malabsorción es la regla.</p>
+
+  <div class="stat-banner">
+    <div class="stat-num">65–75%</div>
+    <p>de los pacientes con Crohn presentan algún grado de desnutrición durante los brotes.</p>
+  </div>
+
+  <div class="crohn-grid">
+    <div class="crohn-panel brote">
+      <div class="crohn-panel-head">⚠️ EN BROTE (intestino muy inflamado)</div>
+      <ul>
+        <li>Dieta baja en residuos: pocas frutas/verduras crudas, sin granos enteros</li>
+        <li>Texturas blandas: purés, sopas, arroz, pollo, pescado, huevo</li>
+        <li>Calorías altas y proteína extra (1.2–1.5 g/kg)</li>
+        <li>Sin lactosa si hay intolerancia · evitar fritos, picante, alcohol</li>
+        <li>Considerar nutrición enteral (fórmulas líquidas) en brotes severos</li>
+      </ul>
+    </div>
+    <div class="crohn-panel remision">
+      <div class="crohn-panel-head">✓ EN REMISIÓN (sin síntomas)</div>
+      <ul>
+        <li>Dieta tipo mediterránea: variada y antiinflamatoria</li>
+        <li>Reintroducir fibra soluble gradual (avena, banano, zanahoria)</li>
+        <li>Pescado azul (omega-3), aceite de oliva, frutos secos triturados</li>
+        <li>Vigilar y suplementar: B12, hierro, vitamina D, calcio</li>
+        <li>Hidratación adecuada · evitar tabaco (factor crítico en Crohn)</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Fraunces',serif;font-size:1.5rem;color:var(--green-900);margin-top:3.5rem;margin-bottom:.4rem;font-weight:600">Nutrición en Colitis Ulcerativa: cuidar el colon que sangra</h3>
+  <p style="color:var(--muted);font-style:italic;margin-bottom:1.5rem">La absorción suele estar conservada, pero el sangrado y la urgencia importan.</p>
+
+  <div class="cu-three">
+    <div class="cu-mini"><div class="cu-mini-num">1</div><h5>Reponer hierro</h5><p>El sangrado crónico causa anemia. Carnes magras, hígado, lentejas, suplemento si es necesario.</p></div>
+    <div class="cu-mini"><div class="cu-mini-num">2</div><h5>Mantener proteínas</h5><p>1.2–1.5 g/kg/día en brote. Pollo, pescado, huevo, lácteos sin lactosa, claras de huevo.</p></div>
+    <div class="cu-mini"><div class="cu-mini-num">3</div><h5>Hidratar bien</h5><p>La diarrea con sangre deshidrata. Sales de rehidratación si hay &gt; 4 deposiciones/día.</p></div>
+  </div>
+
+  <div class="cu-foods">
+    <div class="cu-food-list yes">
+      <div class="cu-food-head">✓ PREFERIR</div>
+      <div class="cu-food-body">Arroz, papa, plátano · pollo, pescado, huevo · zanahoria y calabacín cocidos · yogur sin lactosa · plátano maduro · avena · aceite de oliva.</div>
+    </div>
+    <div class="cu-food-list no">
+      <div class="cu-food-head">✕ MODERAR / EVITAR EN BROTE</div>
+      <div class="cu-food-body">Lácteos enteros · cereales integrales y semillas · legumbres con cáscara · frutas crudas con piel · picante · alcohol · cafeína · fritos · ultraprocesados.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MICRONUTRIENTES -->
+<section class="content" id="micro">
+  <div class="section-tag">Parte 4 · EII</div>
+  <h2 class="section-title">Micronutrientes en EII: <em>lo que no podemos olvidar</em></h2>
+  <p class="section-subtitle">Déficits frecuentes que el nutricionista debe vigilar y corregir.</p>
+
+  <div class="micro-table-wrap">
+    <table class="micro-table">
+      <thead>
+        <tr><th>Nutriente</th><th>Por qué falta</th><th>Cómo se nota</th><th>Fuentes recomendadas</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Hierro</td><td>Sangrado intestinal y baja absorción</td><td>Cansancio, palidez, anemia</td><td>Carnes rojas magras, hígado, lentejas, espinaca + vitamina C</td></tr>
+        <tr><td>Vitamina B12</td><td>Daño en íleon (Crohn) o cirugías</td><td>Fatiga, hormigueos, anemia macrocítica</td><td>Pescado, huevo, lácteos · suplemento si íleon comprometido</td></tr>
+        <tr><td>Vitamina D</td><td>Mala absorción + uso de corticoides</td><td>Huesos débiles, dolor, osteopenia</td><td>Sol moderado, pescado azul, lácteos fortificados, suplemento</td></tr>
+        <tr><td>Calcio</td><td>Restricción de lácteos, corticoides</td><td>Riesgo de osteoporosis</td><td>Lácteos sin lactosa, sardinas, almendras, brócoli, tofu</td></tr>
+        <tr><td>Zinc</td><td>Pérdida en diarrea</td><td>Mala cicatrización, defensas bajas</td><td>Carne, mariscos, semillas, legumbres bien cocidas</td></tr>
+        <tr><td>Ácido fólico</td><td>Inflamación, sulfasalazina</td><td>Anemia, llagas en la boca</td><td>Vegetales verdes, legumbres, hígado, suplemento si fármacos</td></tr>
+      </tbody>
+    </table>
+    <div class="micro-tip">Tip clínico: pedir ferritina, B12, vitamina D y calcio al menos 1 vez al año en pacientes con EII estable.</div>
+  </div>
+</section>
+
+<!-- RESUMEN -->
+<section class="content" id="resumen">
+  <div class="section-tag">Resumen</div>
+  <h2 class="section-title">¿Qué hago <em>en cada caso?</em></h2>
+  <p class="section-subtitle">Una guía rápida para repasar antes del consultorio.</p>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="summary-head"><div class="summary-icon">💧</div><h5>Diarrea aguda</h5></div>
+      <div class="summary-body">
+        <div class="focus-row"><h6>Enfoque</h6><p>Hidratar y realimentar pronto</p></div>
+        <div class="yn-row yes"><h6>✓ SÍ</h6><p>SRO, comida blanda, plátano, arroz, pollo</p></div>
+        <div class="yn-row no"><h6>✕ EVITAR</h6><p>Lácteos, fritos, picante, jugos azucarados</p></div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-head"><div class="summary-icon">🥛</div><h5>Intolerancia lactosa</h5></div>
+      <div class="summary-body">
+        <div class="focus-row"><h6>Enfoque</h6><p>Reducir lactosa, no eliminar siempre</p></div>
+        <div class="yn-row yes"><h6>✓ SÍ</h6><p>Yogur, quesos curados, deslactosados, calcio</p></div>
+        <div class="yn-row no"><h6>✕ EVITAR</h6><p>Leche entera en grandes cantidades</p></div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-head"><div class="summary-icon">💗</div><h5>SII</h5></div>
+      <div class="summary-body">
+        <div class="focus-row"><h6>Enfoque</h6><p>Identificar gatillos individuales</p></div>
+        <div class="yn-row yes"><h6>✓ SÍ</h6><p>Bajos en FODMAPs, fibra soluble, manejo del estrés</p></div>
+        <div class="yn-row no"><h6>✕ EVITAR</h6><p>Cebolla, ajo, lácteos altos en lactosa, edulcorantes</p></div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-head"><div class="summary-icon">🩺</div><h5>Crohn</h5></div>
+      <div class="summary-body">
+        <div class="focus-row"><h6>Enfoque</h6><p>Prevenir desnutrición y déficits</p></div>
+        <div class="yn-row yes"><h6>✓ SÍ</h6><p>Calorías altas, proteína extra, B12, hierro, vit. D</p></div>
+        <div class="yn-row no"><h6>✕ EVITAR</h6><p>Fibra dura en brotes, fritos, alcohol, tabaco</p></div>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-head"><div class="summary-icon">🧬</div><h5>Colitis ulcerativa</h5></div>
+      <div class="summary-body">
+        <div class="focus-row"><h6>Enfoque</h6><p>Reponer hierro y proteínas</p></div>
+        <div class="yn-row yes"><h6>✓ SÍ</h6><p>Carnes magras, pescado, huevo, hidratación</p></div>
+        <div class="yn-row no"><h6>✕ EVITAR</h6><p>Cereales integrales, semillas, lácteos en brotes</p></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Fraunces',serif;font-size:1.6rem;color:var(--green-900);margin-top:3.5rem;margin-bottom:.4rem;font-weight:600">Lo que el nutricionista nunca debe olvidar</h3>
+  <p style="color:var(--muted);font-style:italic;margin-bottom:1rem">5 ideas que se quedan después de la clase.</p>
+
+  <div class="takeaways">
+    <div class="takeaway">
+      <div class="takeaway-num">01</div>
+      <div class="takeaway-body">
+        <h5>El intestino absorbe agua y nutrientes</h5>
+        <p>Cuando se inflama o se irrita, falla la absorción → diarrea, déficits y desnutrición.</p>
+      </div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-num">02</div>
+      <div class="takeaway-body">
+        <h5>Diarrea aguda: hidratar y comer pronto</h5>
+        <p>Olvídate del ayuno prolongado. SRO + comida blanda en las primeras horas acelera la recuperación.</p>
+      </div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-num">03</div>
+      <div class="takeaway-body">
+        <h5>Distinguir el tipo de diarrea cambia el plan</h5>
+        <p>Osmótica = retirar el alimento culpable. Secretora = priorizar hidratación. Inflamatoria = dieta blanda y derivar.</p>
+      </div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-num">04</div>
+      <div class="takeaway-body">
+        <h5>SII</h5>
+        <p>Dieta baja en FODMAPs por fases + manejo del estrés + fibra soluble = mejoría real.</p>
+      </div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-num">05</div>
+      <div class="takeaway-body">
+        <h5>EII: la nutrición es parte del tratamiento</h5>
+        <p>En Crohn y CU, prevenir y tratar la desnutrición y los déficits de hierro, B12 y vitamina D es prioritario.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quiz">
+  <div class="section-tag">★ Evaluación</div>
+  <h2 class="section-title">Quiz <em>final</em></h2>
+  <p class="section-subtitle">Pon a prueba lo aprendido. 5 preguntas con explicación inmediata.</p>
+
+  <div class="quiz-card" id="quizCard">
+    <div class="quiz-progress">
+      <span id="qNum">Pregunta 1 / 5</span>
+      <div class="quiz-bar"><div class="quiz-bar-fill" id="qBar"></div></div>
+      <span id="qScore">★ 0</span>
+    </div>
+    <div class="quiz-question" id="qText"></div>
+    <div class="quiz-options" id="qOptions"></div>
+    <div class="quiz-feedback" id="qFeedback"></div>
+    <div class="quiz-controls">
+      <span style="font-size:.75rem;color:rgba(250,246,237,.5);font-style:italic">Selecciona una respuesta</span>
+      <button class="btn-next" id="btnNext" disabled>Siguiente →</button>
+    </div>
+  </div>
+
+  <div class="quiz-card quiz-result" id="quizResult">
+    <div class="score" id="finalScore">0/5</div>
+    <h3 id="resultMsg">¡Excelente trabajo!</h3>
+    <p id="resultDetail">Has demostrado dominio del tema. Sigue repasando los conceptos clave.</p>
+    <button class="btn-next" onclick="restartQuiz()">Reiniciar quiz</button>
+  </div>
+</section>
+
+<footer>
+  <div class="author">Juan David Serna Zuluaga, <em>MD, MSc</em></div>
+  <p>Magíster en Educación y Transformación Digital<br>Médico Docente · Programa de Nutrición y Dietética</p>
+  <div class="uni">Universidad Católica de Manizales</div>
+</footer>
+
+</main>
+</div>
+
+<script>
+// === TABS ===
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const target=btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelector('.tab-content[data-tab="'+target+'"]').classList.add('active');
+  });
+});
+
+// === NAV: scroll manual + active state ===
+const navLinks=document.querySelectorAll('.nav-list a');
+const sections=document.querySelectorAll('section[id]');
+
+// Interceptar clicks: scroll manual sin tocar el hash (evita bloqueo de iframe)
+navLinks.forEach(link=>{
+  link.addEventListener('click',e=>{
+    e.preventDefault();
+    const id=link.getAttribute('href').replace('#','');
+    const target=document.getElementById(id);
+    if(target){
+      const topbarH=document.querySelector('.topbar').offsetHeight;
+      const y=target.getBoundingClientRect().top+window.scrollY-topbarH-10;
+      window.scrollTo({top:y,behavior:'smooth'});
+    }
+  });
+});
+
+function setActiveNav(){
+  let current='';
+  sections.forEach(s=>{
+    const top=s.offsetTop-150;
+    if(window.scrollY>=top) current=s.id;
+  });
+  navLinks.forEach(l=>{
+    l.classList.remove('active');
+    if(l.getAttribute('href')==='#'+current) l.classList.add('active');
+  });
+}
+window.addEventListener('scroll',setActiveNav);
+
+// === QUIZ ===
+const questions=[
+  {
+    q:"Una paciente presenta diarrea acuosa abundante que NO cede al ayunar y no tiene moco ni sangre. ¿Qué tipo de diarrea sospechas y cuál es la prioridad nutricional?",
+    options:[
+      "Inflamatoria · dieta blanda baja en fibra dura",
+      "Osmótica · retirar el alimento culpable",
+      "Secretora · hidratación con SRO y realimentación temprana",
+      "Funcional · dieta baja en FODMAPs"
+    ],
+    correct:2,
+    feedback:"La diarrea secretora es muy abundante y NO cede al ayuno (típica de cólera, E. coli, laxantes). Prioridad: hidratación con sales de rehidratación oral y comer pronto."
+  },
+  {
+    q:"En un episodio de diarrea aguda, ¿cuándo debe iniciarse la realimentación según la regla moderna?",
+    options:[
+      "Solo cuando la diarrea haya cesado por completo",
+      "Tras 24–48 horas de ayuno absoluto",
+      "Dentro de las primeras 4–6 horas, no esperar a que pare",
+      "Cuando se normalicen los electrolitos en sangre"
+    ],
+    correct:2,
+    feedback:"La regla moderna: NO ayuno prolongado. Iniciar realimentación dentro de las primeras 4–6 horas con porciones pequeñas, comida blanda y casera. Comer ayuda a recuperarse antes."
+  },
+  {
+    q:"Un paciente con intolerancia a la lactosa pregunta si debe eliminar todos los lácteos. ¿Cuál es la recomendación correcta?",
+    options:[
+      "Sí, eliminar completamente todos los lácteos de por vida",
+      "Reducir, no eliminar: la mayoría tolera ~12 g/día con comida",
+      "Solo evitar lácteos durante 6 meses y luego reintroducir todo",
+      "Reemplazar todos los lácteos por bebidas vegetales sin fortificar"
+    ],
+    correct:1,
+    feedback:"La estrategia correcta es REDUCIR, no eliminar. La mayoría tolera ~12 g de lactosa al día (≈ 1 vaso de leche), repartido en pequeñas dosis con comida. Preferir yogur, quesos curados y deslactosados, y cuidar el aporte de calcio y vitamina D."
+  },
+  {
+    q:"En la dieta baja en FODMAPs para SII, ¿cuál de estos alimentos pertenece al grupo de BAJOS en FODMAPs (preferir)?",
+    options:[
+      "Manzana, pera y mango",
+      "Cebolla, ajo y brócoli",
+      "Banano, zanahoria, arroz y pollo",
+      "Leche, yogur con lactosa y helado"
+    ],
+    correct:2,
+    feedback:"Los alimentos BAJOS en FODMAPs incluyen: banano, naranja, fresa, kiwi, piña, zanahoria, espinaca, calabacín, pepino, pollo, pescado, huevo, arroz, avena, quinoa. La dieta baja en FODMAPs se aplica en 3 fases: eliminación (4–6 sem) → reintroducción → personalización."
+  },
+  {
+    q:"Un paciente con enfermedad de Crohn en remisión: ¿cuáles son los micronutrientes prioritarios a vigilar y suplementar?",
+    options:[
+      "Vitamina C, biotina y selenio",
+      "B12, hierro, vitamina D y calcio",
+      "Solo calcio en mujeres posmenopáusicas",
+      "Únicamente potasio y magnesio"
+    ],
+    correct:1,
+    feedback:"En Crohn, la inflamación del íleon compromete la absorción de B12 y otros nutrientes. Los déficits prioritarios son: hierro (sangrado), B12 (daño ileal), vitamina D y calcio (mala absorción + corticoides). Tip clínico: pedir ferritina, B12, vitamina D y calcio al menos 1 vez al año."
+  }
+];
+
+let currentQ=0,score=0,answered=false;
+const qText=document.getElementById('qText');
+const qOptions=document.getElementById('qOptions');
+const qFeedback=document.getElementById('qFeedback');
+const qNum=document.getElementById('qNum');
+const qBar=document.getElementById('qBar');
+const qScore=document.getElementById('qScore');
+const btnNext=document.getElementById('btnNext');
+
+function loadQuestion(){
+  const q=questions[currentQ];
+  answered=false;
+  qNum.textContent=`Pregunta ${currentQ+1} / ${questions.length}`;
+  qBar.style.width=`${((currentQ)/questions.length)*100}%`;
+  qScore.textContent=`★ ${score}`;
+  qText.textContent=q.q;
+  qOptions.innerHTML='';
+  qFeedback.classList.remove('show');
+  btnNext.disabled=true;
+  btnNext.textContent=currentQ===questions.length-1?'Ver resultado →':'Siguiente →';
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-option';
+    btn.innerHTML=`<span class="opt-letter">${String.fromCharCode(65+i)}</span><span>${opt}</span>`;
+    btn.addEventListener('click',()=>selectOption(i,btn));
+    qOptions.appendChild(btn);
+  });
+}
+
+function selectOption(idx,btn){
+  if(answered) return;
+  answered=true;
+  const q=questions[currentQ];
+  const allOpts=qOptions.querySelectorAll('.quiz-option');
+  allOpts.forEach(o=>o.disabled=true);
+  if(idx===q.correct){
+    btn.classList.add('correct');
+    score++;
+    qScore.textContent=`★ ${score}`;
+  }else{
+    btn.classList.add('wrong');
+    allOpts[q.correct].classList.add('correct');
+  }
+  qFeedback.innerHTML=`<strong>${idx===q.correct?'✓ Correcto':'✕ Respuesta correcta'}</strong>${q.feedback}`;
+  qFeedback.classList.add('show');
+  btnNext.disabled=false;
+}
+
+btnNext.addEventListener('click',()=>{
+  if(currentQ<questions.length-1){
+    currentQ++;
+    loadQuestion();
+  }else{
+    showResult();
+  }
+});
+
+function showResult(){
+  document.getElementById('quizCard').style.display='none';
+  const result=document.getElementById('quizResult');
+  result.classList.add('show');
+  document.getElementById('finalScore').textContent=`${score}/${questions.length}`;
+  const msgs={
+    5:["¡Dominio total!","Has demostrado un excelente manejo de la fisiología intestinal y nutrición clínica. Listo para el consultorio."],
+    4:["¡Muy bien!","Tienes un sólido dominio del tema. Repasa el punto fallado para llegar al 100%."],
+    3:["Buen comienzo","Conocimiento intermedio. Vuelve a leer las secciones de mecanismos y FODMAPs para fortalecer."],
+    2:["Sigue repasando","Hay conceptos clave por afianzar. Te recomiendo revisar el resumen visual antes de reintentar."],
+    1:["A revisar","La clase tiene contenido denso. Toma una segunda lectura enfocada en los 5 takeaways finales."],
+    0:["A reiniciar","No te preocupes: revisa la sección de resumen y vuelve a intentar. ¡La práctica enseña!"]
+  };
+  const m=msgs[score]||msgs[0];
+  document.getElementById('resultMsg').textContent=m[0];
+  document.getElementById('resultDetail').textContent=m[1];
+  qBar.style.width='100%';
+}
+
+function restartQuiz(){
+  currentQ=0;score=0;
+  document.getElementById('quizCard').style.display='block';
+  document.getElementById('quizResult').classList.remove('show');
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
